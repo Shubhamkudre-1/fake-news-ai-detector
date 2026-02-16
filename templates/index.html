@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fake News Detector</title>
+</head>
+<body>
+
+<h2>Fake News Detection AI</h2>
+
+<input type="text" id="newsInput" placeholder="Enter news text">
+<button onclick="checkNews()">Check</button>
+
+<p id="result"></p>
+
+<script>
+function checkNews(){
+    let newsText = document.getElementById("newsInput").value;
+
+    fetch("/predict", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({news: newsText})
+    })
+    .then(res => res.json())
+    .then(data => {
+        document.getElementById("result").innerText = "Prediction: " + data.prediction;
+    });
+}
+</script>
+
+</body>
+</html>
